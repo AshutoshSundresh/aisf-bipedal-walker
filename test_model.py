@@ -8,10 +8,10 @@ import os
 os.makedirs("results", exist_ok=True)
 
 # Check if model exists
-model_path = "models/baseline_ppo_1m_entropy"
+model_path = "models/exp3_reward_shaping/ppo_1m"
 if not os.path.exists(f"{model_path}.zip"):
     print(f"Error: Model not found at {model_path}.zip")
-    print("Please train the model first by running: python train_baseline.py")
+    print("Please train the model first by running: python train_exp3_reward_shaping.py")
     exit(1)
 
 # Load trained model
@@ -49,7 +49,7 @@ env.close()
 
 # Save as GIF
 print(f"\nSaving GIF with {len(frames)} frames...")
-imageio.mimsave('results/baseline_walker_1m_entropy.gif', frames, fps=30)
+imageio.mimsave('results/reward_shaping_fixed_walker.gif', frames, fps=30)
 print(f"Total reward: {total_reward:.2f}")
 print(f"Total steps: {steps}")
-print(f"GIF saved to: results/baseline_walker_1m_entropy.gif")
+print(f"GIF saved to: results/reward_shaping_fixed_walker.gif")

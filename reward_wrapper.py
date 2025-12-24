@@ -1,0 +1,47 @@
+import gymnasium as gym
+import numpy as np
+
+class LegLiftRewardWrapper(gym.Wrapper):
+    def __init__(self, env, scraping_penalty=0.1, scraping_threshold=10):
+        super().__init__(env)
+        self.scraping_penalty = scraping_penalty
+        self.scraping_threshold = scraping_threshold  # How many consecutive steps = scraping
+        
+        # Track continuous contact duration for each leg
+        self.leg1_contact_duration = 0
+        self.leg2_contact_duration = 0
+        
+    def step(self, action):
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        
+        # Get leg contact sensors (binary: 0 = not touching, 1 = touching)
+        leg1_contact = obs[8]   # First leg
+        leg2_contact = obs[13]  # Second leg
+        
+        # Track how long each leg has been continuously touching ground
+        if leg1_contact > 0.5:  # Touching
+            self.leg1_contact_duration += 1
+        else:
+            self.leg1_contact_duration = 0
+            
+        if leg2_contact > 0.5:  # Touching
+            self.leg2_contact_duration += 1
+        else:
+            self.leg2_contact_duration = 0
+        
+        # Only penalize if SCRAPING (continuous contact beyond threshold)
+        penalty = 0
+        if self.leg1_contact_duration > self.scraping_threshold:
+            penalty += self.scraping_penalty
+        if self.leg2_contact_duration > self.scraping_threshold:
+            penalty += self.scraping_penalty
+        
+        shaped_reward = reward - penalty
+        
+        return obs, shaped_reward, terminated, truncated, info
+    
+    def reset(self, **kwargs):
+        # Reset contact duration trackers
+        self.leg1_contact_duration = 0
+        self.leg2_contact_duration = 0
+        return self.env.reset(**kwargs)
