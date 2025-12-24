@@ -7,7 +7,7 @@ from datetime import datetime
 
 # Create directories
 os.makedirs("models", exist_ok=True)
-os.makedirs("logs/baseline", exist_ok=True)
+os.makedirs("logs/baseline_1m", exist_ok=True)
 
 print("=" * 60)
 print("BipedalWalker Baseline Training")
@@ -29,7 +29,7 @@ model = PPO(
     "MlpPolicy", 
     env, 
     verbose=1, 
-    tensorboard_log="./logs/baseline/",
+    tensorboard_log="./logs/baseline_1m/",
     device="cpu"  # Explicitly use CPU
 )
 print("Model initialized successfully!")
@@ -38,11 +38,11 @@ print()
 # Start training timer
 start_time = time.time()
 print("Starting baseline training...")
-print(f"Total timesteps: 500,000")
+print(f"Total timesteps: 1,000,000")
 print("-" * 60)
 
 # Train the model
-model.learn(total_timesteps=500_000)
+model.learn(total_timesteps=1_000_000)
 
 # Calculate training time
 end_time = time.time()
@@ -59,16 +59,16 @@ print()
 print("=" * 60)
 print("Training Statistics")
 print("=" * 60)
-print(f"Total timesteps: 500,000")
+print(f"Total timesteps: 1,000,000")
 print(f"Training duration: {hours}h {minutes}m {seconds}s ({training_duration:.2f} seconds)")
-print(f"Timesteps per second: {500_000 / training_duration:.2f}")
+print(f"Timesteps per second: {1_000_000 / training_duration:.2f}")
 print(f"End time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 print()
 
 # Save model
 print("Saving model...")
-model.save("models/baseline_ppo_500k")
-print("Model saved to: models/baseline_ppo_500k")
+model.save("models/baseline_ppo_1m")
+print("Model saved to: models/baseline_ppo_1m")
 print()
 
 # Display model info
@@ -83,8 +83,8 @@ print()
 
 print("=" * 60)
 print("Next steps:")
-print("  - View training logs: tensorboard --logdir=./logs/baseline/")
-print("  - Load model: model = PPO.load('models/baseline_ppo_500k')")
+print("  - View training logs: tensorboard --logdir=./logs/baseline_1m/")
+print("  - Load model: model = PPO.load('models/baseline_ppo_1m')")
 print("  - Test model: python test_model.py")
 print("=" * 60)
 
