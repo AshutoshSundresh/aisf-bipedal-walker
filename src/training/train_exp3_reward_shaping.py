@@ -1,8 +1,15 @@
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
-from reward_wrapper import LegLiftRewardWrapper
-import gymnasium as gym
+import sys
 import os
+
+# Add project root to path
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from src.wrappers.reward_wrapper import LegLiftRewardWrapper
+import gymnasium as gym
 import time
 from datetime import datetime
 
