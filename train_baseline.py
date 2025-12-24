@@ -7,10 +7,10 @@ from datetime import datetime
 
 # Create directories
 os.makedirs("models", exist_ok=True)
-os.makedirs("logs/baseline_1m", exist_ok=True)
+os.makedirs("logs/baseline_1m_entropy", exist_ok=True)
 
 print("=" * 60)
-print("BipedalWalker Baseline Training")
+print("BipedalWalker Training (High Entropy: ent_coef=0.01)")
 print("=" * 60)
 print(f"Start time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 print()
@@ -23,14 +23,15 @@ print(f"Observation space: {env.observation_space}")
 print(f"Action space: {env.action_space}")
 print()
 
-# Create PPO with default hyperparameters
-print("Initializing PPO model...")
+# Create PPO with higher entropy for exploration
+print("Initializing PPO model with higher entropy (ent_coef=0.01)...")
 model = PPO(
     "MlpPolicy", 
     env, 
     verbose=1, 
-    tensorboard_log="./logs/baseline_1m/",
-    device="cpu"  # Explicitly use CPU
+    tensorboard_log="./logs/baseline_1m_entropy/",
+    device="cpu",  # Explicitly use CPU
+    ent_coef=0.01  # Higher entropy encourages random exploration
 )
 print("Model initialized successfully!")
 print()
@@ -67,8 +68,8 @@ print()
 
 # Save model
 print("Saving model...")
-model.save("models/baseline_ppo_1m")
-print("Model saved to: models/baseline_ppo_1m")
+model.save("models/baseline_ppo_1m_entropy")
+print("Model saved to: models/baseline_ppo_1m_entropy")
 print()
 
 # Display model info
@@ -78,13 +79,14 @@ print("=" * 60)
 print(f"Policy: {model.policy}")
 print(f"Learning rate: {model.learning_rate}")
 print(f"Batch size: {model.batch_size}")
+print(f"Entropy coefficient: {model.ent_coef}")
 print(f"Number of environments: {env.num_envs}")
 print()
 
 print("=" * 60)
 print("Next steps:")
-print("  - View training logs: tensorboard --logdir=./logs/baseline_1m/")
-print("  - Load model: model = PPO.load('models/baseline_ppo_1m')")
+print("  - View training logs: tensorboard --logdir=./logs/baseline_1m_entropy/")
+print("  - Load model: model = PPO.load('models/baseline_ppo_1m_entropy')")
 print("  - Test model: python test_model.py")
 print("=" * 60)
 
