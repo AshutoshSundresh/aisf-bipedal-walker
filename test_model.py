@@ -8,7 +8,7 @@ import os
 os.makedirs("results", exist_ok=True)
 
 # Check if model exists
-model_path = "models/baseline_ppo_1m"
+model_path = "models/baseline_ppo_500k"
 if not os.path.exists(f"{model_path}.zip"):
     print(f"Error: Model not found at {model_path}.zip")
     print("Please train the model first by running: python train_baseline.py")
@@ -49,7 +49,7 @@ env.close()
 
 # Save as GIF
 print(f"\nSaving GIF with {len(frames)} frames...")
-imageio.mimsave('results/baseline_walker_1m.gif', frames, fps=30)
+imageio.mimsave('results/baseline_walker_500k.gif', frames, fps=30)
 print(f"Total reward: {total_reward:.2f}")
 print(f"Total steps: {steps}")
-print(f"GIF saved to: results/baseline_walker_1m.gif")
+print(f"GIF saved to: results/baseline_walker_500k.gif")
