@@ -8,10 +8,10 @@ import os
 os.makedirs("results", exist_ok=True)
 
 # Check if model exists
-model_path = "models/exp6_velocity_bonus/ppo_1m"
+model_path = "models/exp8_gae_lambda/ppo_1m"
 if not os.path.exists(f"{model_path}.zip"):
     print(f"Error: Model not found at {model_path}.zip")
-    print("Please train the model first by running: python src/training/train_exp6_velocity_bonus.py")
+    print("Please train the model first by running: python src/training/train_exp8_gae_lambda.py")
     exit(1)
 
 # Load trained model
@@ -49,7 +49,7 @@ env.close()
 
 # Save as GIF
 print(f"\nSaving GIF with {len(frames)} frames...")
-imageio.mimsave('results/velocity_bonus_walker.gif', frames, fps=30)
+imageio.mimsave('results/gae_lambda_walker.gif', frames, fps=30)
 print(f"Total reward: {total_reward:.2f}")
 print(f"Total steps: {steps}")
-print(f"GIF saved to: results/velocity_bonus_walker.gif")
+print(f"GIF saved to: results/gae_lambda_walker.gif")
