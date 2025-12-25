@@ -45,3 +45,33 @@ class LegLiftRewardWrapper(gym.Wrapper):
         self.leg1_contact_duration = 0
         self.leg2_contact_duration = 0
         return self.env.reset(**kwargs)
+
+
+class AlternatingGaitWrapper(gym.Wrapper):
+    def __init__(self, env, alternating_bonus=0.5):
+        super().__init__(env)
+        self.alternating_bonus = alternating_bonus
+        self.prev_leg1_contact = 0
+        self.prev_leg2_contact = 0
+        
+    def step(self, action):
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        
+        # Get current leg contacts
+        leg1_contact = obs[8]   # First leg ground contact
+        leg2_contact = obs[13]  # Second leg ground contact
+        
+        # Reward if legs are alternating (one on ground, one in air)
+        # This encourages proper bipedal gait
+        if (leg1_contact > 0.5 and leg2_contact < 0.5) or \
+           (leg1_contact < 0.5 and leg2_contact > 0.5):
+            shaped_reward = reward + self.alternating_bonus
+        else:
+            shaped_reward = reward  # No bonus if both or neither touching
+            
+        return obs, shaped_reward, terminated, truncated, info
+    
+    def reset(self, **kwargs):
+        self.prev_leg1_contact = 0
+        self.prev_leg2_contact = 0
+        return self.env.reset(**kwargs)
