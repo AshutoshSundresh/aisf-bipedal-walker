@@ -75,3 +75,22 @@ class AlternatingGaitWrapper(gym.Wrapper):
         self.prev_leg1_contact = 0
         self.prev_leg2_contact = 0
         return self.env.reset(**kwargs)
+
+
+class VelocityBonusWrapper(gym.Wrapper):
+    def __init__(self, env, velocity_bonus=1.0):
+        super().__init__(env)
+        self.velocity_bonus = velocity_bonus
+        
+    def step(self, action):
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        
+        # obs[2] is horizontal velocity (vel_x)
+        # Bonus for moving forward fast
+        forward_velocity = max(0, obs[2])  # Only reward forward, not backward
+        shaped_reward = reward + (self.velocity_bonus * forward_velocity)
+        
+        return obs, shaped_reward, terminated, truncated, info
+    
+    def reset(self, **kwargs):
+        return self.env.reset(**kwargs)
